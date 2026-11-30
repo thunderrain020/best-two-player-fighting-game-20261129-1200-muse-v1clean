@@ -6,7 +6,7 @@ import { drawStage } from './render/stage.js';
 import { drawFighter, poseFor } from './render/fighter-draw.js';
 import { drawStarburst, drawParticles } from './render/fx.js';
 import { drawHud, drawRoundBanner } from './render/hud.js';
-import { drawCallouts, drawFramePill } from './render/callouts.js';
+import { drawCallouts, drawFramePill, drawTimeline } from './render/callouts.js';
 import { drawSelect } from './render/select.js';
 import { drawKoScreen, makeLedger } from './render/ledger.js';
 import { drawTrainingPanel, drawCodex, drawPause, drawTitle } from './render/panels.js';
@@ -57,6 +57,7 @@ function drawDuel(G, t) {
     drawTrainingPanel(ctx, trainingPanelLines(match.training, b));
   } else {
     drawFramePill(ctx, a.move ? a : b.move ? b : a);
+    drawTimeline(ctx, a.move ? a : b.move ? b : a);
   }
   if (app.paused) drawPause(ctx);
 }

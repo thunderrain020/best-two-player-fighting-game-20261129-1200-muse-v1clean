@@ -33,8 +33,9 @@ export function stageShot(name) {
     m.timer.t = 47;
     m.callout = { text: 'COUNTER! +180', side: 'left', t: 55 };
     m.combo = { who: 0, hits: 5, dmg: 184, t: 70 };
-    m.smear = { x: 610, y: 375, t: 12, dir: 1 };
-    burst(m.particles, 610, 375, 2024, 28);
+    m.read = 'READ +1 · COUNTER! SORA CAUGHT KAELEN IN STARTUP — 5-HIT · 184 DMG';
+    m.smear = { x: 640, y: 400, t: 12, dir: 1 };
+    burst(m.particles, 640, 400, 2024, 28);
     return { match: m, screen: 'duel' };
   }
   if (name === 'guard') {
@@ -49,6 +50,7 @@ export function stageShot(name) {
     m.fighters = [bram, yanmei];
     m.timer.t = 62;
     m.callout = { text: 'JUST GUARD! +4f', side: 'center', t: 50 };
+    m.read = 'READ +1 · WHIFF PUNISHED — CENSER SWING MISSED, BRAM PUNISHED 3f INTO 18f RECOVERY';
     m.training.showHitboxes = true;
     m.training.frameText = 'S12 / A3 / R18';
     m.training.read = 'WHIFF PUNISHED · 3f INTO 18f RECOVERY';
@@ -56,7 +58,7 @@ export function stageShot(name) {
   }
   if (name === 'draft') {
     m.stage = stageByIndex(2);
-    return { match: m, screen: 'select', app: { p1Pick: 0, p2Pick: 3, stagePick: 2 } };
+    return { match: m, screen: 'select', app: { p1Pick: 4, p2Pick: 5, stagePick: 2 } };
   }
   // ko (default)
   m.stage = stageByIndex(3);

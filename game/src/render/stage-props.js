@@ -1,11 +1,10 @@
 // Stage props: far/mid/foreground.
 export function drawFarProps(ctx, stage) {
-  ctx.save(); ctx.fillStyle = '#241A18'; ctx.strokeStyle = '#241A18';
+  ctx.save(); ctx.fillStyle = '#241A18';
   if (stage.props === 'crane') {
     ctx.globalAlpha = 0.35;
-    for (const r of [[60, 240, 90, 140], [200, 200, 70, 180], [900, 220, 80, 160], [1050, 260, 120, 120], [150, 180, 10, 200], [1100, 200, 10, 180], [120, 170, 60, 10], [1080, 190, 60, 10]]) ctx.fillRect(r[0], r[1], r[2], r[3]);
+    for (const r of [[60,240,90,140],[200,200,70,180],[900,220,80,160],[1050,260,120,120],[150,180,10,200],[1100,200,10,180],[120,170,60,10],[1080,190,60,10]]) ctx.fillRect(r[0], r[1], r[2], r[3]);
   } else if (stage.props === 'furnace') {
-    // Far arch as a ring drawn BEFORE the glow: 10px dark ring, 3px ember rim.
     ctx.globalAlpha = 1; ctx.strokeStyle = '#2A1D17'; ctx.lineWidth = 10;
     ctx.beginPath(); ctx.arc(640, 330, 190, Math.PI, 0); ctx.stroke();
     ctx.strokeStyle = '#FF8A3C'; ctx.lineWidth = 3;
@@ -26,7 +25,7 @@ export function drawFarProps(ctx, stage) {
   ctx.restore();
 }
 export function drawMidProps(ctx, stage, t) {
-  ctx.save(); ctx.globalAlpha = 0.85; ctx.fillStyle = '#241A18'; ctx.strokeStyle = '#241A18';
+  ctx.save(); ctx.globalAlpha = 0.85; ctx.fillStyle = '#241A18';
   if (stage.props === 'crane') {
     ctx.fillRect(120, 90, 28, 290); ctx.fillRect(50, 130, 240, 14);
     ctx.beginPath(); ctx.moveTo(50, 130); ctx.lineTo(180, 60); ctx.lineTo(290, 130); ctx.closePath(); ctx.fill();
@@ -49,7 +48,6 @@ export function drawMidProps(ctx, stage, t) {
   ctx.restore();
 }
 export function drawForeground(ctx, stage, t) {
-  // Near posts framing both edges (wharf / pagoda / forge).
   if (stage.id === 'wharf' || stage.id === 'pagoda' || stage.id === 'forge') {
     ctx.globalAlpha = 0.85; ctx.fillStyle = '#14100E';
     ctx.fillRect(0, 420, 70, 300); ctx.fillRect(1210, 420, 70, 300);
@@ -85,6 +83,9 @@ export function drawForeground(ctx, stage, t) {
     ctx.fillRect(1120, 590, 70, 50);
     ctx.strokeStyle = '#14100E'; ctx.lineWidth = 5;
     ctx.beginPath(); ctx.moveTo(1050, 60); ctx.lineTo(1050, 300); ctx.stroke();
+    // Molten band + anvil (foreground: the floor fills y=595..720 after far props).
+    ctx.fillStyle = '#FF6A2A'; ctx.globalAlpha = 0.35; ctx.fillRect(0, 600, 1280, 45); ctx.globalAlpha = 1;
+    ctx.fillStyle = '#241A18'; ctx.fillRect(880, 520, 200, 14); ctx.fillRect(910, 534, 120, 76);
   }
   if (stage.id === 'garden') {
     ctx.fillStyle = '#16241A';

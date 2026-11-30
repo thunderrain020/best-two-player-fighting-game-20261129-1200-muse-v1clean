@@ -1,12 +1,7 @@
 import { INK } from '../core/constants.js';
 export function limbWidth(d) { return { broad: 34, crouched: 23, lean: 18, slim: 18 }[d.build] || 24; }
-export function torsoHalfWidth(d) { return { broad: 78, stocky: 64, tall: 60, slim: 46, lean: 44, crouched: 50 }[d.build] || 50; }
-function shd(c, a, b, d, k) {
-  c.lineWidth = 4; c.strokeStyle = k;
-  c.beginPath(); c.moveTo(a[0] - 12, a[1]); c.lineTo(b[0] - 10, b[1]); c.lineTo(d[0] - 9, d[1]); c.stroke();
-  c.strokeStyle = 'rgba(255,240,210,0.6)';
-  c.beginPath(); c.moveTo(a[0] + 12, a[1]); c.lineTo(b[0] + 10, b[1]); c.lineTo(d[0] + 9, d[1]); c.stroke();
-}
+export function torsoHalfWidth(d) { return { broad: 78, stocky: 70, tall: 60, slim: 46, lean: 44, crouched: 50 }[d.build] || 50; }
+function shd(c, a, b, d, k) { c.lineWidth = 4; c.strokeStyle = k; c.beginPath(); c.moveTo(a[0] - 12, a[1]); c.lineTo(b[0] - 10, b[1]); c.lineTo(d[0] - 9, d[1]); c.stroke(); c.strokeStyle = 'rgba(255,240,210,0.6)'; c.beginPath(); c.moveTo(a[0] + 12, a[1]); c.lineTo(b[0] + 10, b[1]); c.lineTo(d[0] + 9, d[1]); c.stroke(); }
 export function drawLeg(ctx, hip, knee, foot, def, back) {
   const col = back ? def.dark : def.cloth;
   ctx.save();
@@ -94,10 +89,9 @@ export function drawTorso(ctx, hipC, shC, def) {
   ctx.fillStyle = '#2A2018'; ctx.fillRect(cx - w * 0.9, hipL[1] - 12, w * 1.8, 12);
   ctx.strokeStyle = def.accent; ctx.lineWidth = 3;
   ctx.strokeRect(cx - 9, hipL[1] - 11, 18, 10);
+  for (const dy of [36, 58, 80]) { ctx.beginPath(); ctx.arc(cx, shL[1] + dy, 3, 0, 6.3); ctx.fillStyle = def.accent; ctx.fill(); }
   ctx.strokeStyle = 'rgba(0,0,0,0.3)'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(cx - w * 0.6, shL[1] + 22); ctx.quadraticCurveTo(cx, shL[1] + 30, cx + w * 0.6, shL[1] + 22); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(cx - w * 0.55, shL[1] + 44); ctx.quadraticCurveTo(cx, shL[1] + 50, cx + w * 0.55, shL[1] + 44); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(cx - w * 0.5, shL[1] + 68); ctx.lineTo(cx + w * 0.5, shL[1] + 68); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(cx - w * 0.45, shL[1] + 92); ctx.lineTo(cx + w * 0.45, shL[1] + 92); ctx.stroke();
+  for (const [k, y, d] of [[0.6, 22, 30], [0.55, 44, 50]]) { ctx.beginPath(); ctx.moveTo(cx - w * k, shL[1] + y); ctx.quadraticCurveTo(cx, shL[1] + d, cx + w * k, shL[1] + y); ctx.stroke(); }
+  for (const [k, y] of [[0.5, 68], [0.45, 92]]) { ctx.beginPath(); ctx.moveTo(cx - w * k, shL[1] + y); ctx.lineTo(cx + w * k, shL[1] + y); ctx.stroke(); }
   ctx.restore();
 }

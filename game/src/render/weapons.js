@@ -61,33 +61,46 @@ export function drawCloth(ctx, f, hip, t) {
     ctx.quadraticCurveTo(hip[0] - 110, hip[1] - 118 + wave, hip[0] - 190, hip[1] - 86 + wave);
     ctx.quadraticCurveTo(hip[0] - 110, hip[1] - 74 + wave, hip[0] - 24, hip[1] - 106);
     ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else if (def.id === 'bram') {
+    // Furnace-door panel in place of legs: hip to floor, rivets + ember slit.
+    ctx.fillStyle = def.cloth;
+    ctx.beginPath(); ctx.roundRect(hip[0] - 72, hip[1] - 6, 144, 202, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#D9A441';
+    for (const [rx, ry] of [[-52, 30], [52, 30], [-52, 90], [52, 90], [-52, 150], [52, 150]]) {
+      ctx.beginPath(); ctx.arc(hip[0] + rx, hip[1] + ry, 4, 0, 6.3); ctx.fill();
+    }
+    ctx.fillStyle = '#FF6A2A'; ctx.fillRect(hip[0] - 20, hip[1] + 120, 40, 8);
   } else if (def.id === 'yanmei') {
-    // Robe flare to the floor, behind the legs; then the talisman ribbon.
+    // Robe column to the floor, behind the legs; then the talisman ribbon.
     ctx.fillStyle = def.cloth;
     ctx.beginPath();
     ctx.moveTo(hip[0] - 24, hip[1] - 6);
     ctx.lineTo(hip[0] + 24, hip[1] - 6);
-    ctx.lineTo(hip[0] + 48, hip[1] + 196);
-    ctx.lineTo(hip[0] - 48, hip[1] + 196);
+    ctx.lineTo(hip[0] + 66, hip[1] + 196);
+    ctx.lineTo(hip[0] - 66, hip[1] + 196);
     ctx.closePath(); ctx.fill(); ctx.stroke();
-    // Sash charm at the hip, 16x30 with a 10px glyph — never above the shoulders.
+    // Sash charm at the hip, 16x26 with a 10px glyph — below the Lab hitbox rect.
     ctx.fillStyle = '#D9B84A';
-    ctx.beginPath(); ctx.roundRect(hip[0] + 18, hip[1] - 10, 16, 30, 3); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(hip[0] + 18, hip[1] + 44, 16, 26, 3); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#C93B32'; ctx.font = '800 10px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('福', hip[0] + 26, hip[1] + 10);
+    ctx.fillText('福', hip[0] + 26, hip[1] + 63);
   } else if (def.id === 'vespera') {
+    // Floating bell-cowl: cloth flares from the shoulders to the floor, no legs.
     ctx.fillStyle = def.cloth;
     ctx.beginPath();
     ctx.moveTo(hip[0] - 18, hip[1] - 120);
-    ctx.quadraticCurveTo(hip[0] - 70, hip[1] - 60 + wave, hip[0] - 96, hip[1] + 10 + wave);
-    ctx.lineTo(hip[0] - 60, hip[1] + 6); ctx.lineTo(hip[0] - 22, hip[1] - 90);
+    ctx.quadraticCurveTo(hip[0] - 70, hip[1] - 60 + wave, hip[0] - 96, hip[1] + 196);
+    ctx.lineTo(hip[0] + 96, hip[1] + 196);
+    ctx.quadraticCurveTo(hip[0] + 70, hip[1] - 60 + wave, hip[0] + 18, hip[1] - 120);
     ctx.closePath(); ctx.fill(); ctx.stroke();
   } else if (def.id === 'sora') {
+    // A-frame apron: wide at the bottom, to hip+150.
     ctx.fillStyle = def.cloth;
     ctx.beginPath();
     ctx.moveTo(hip[0] - 20, hip[1] - 60);
-    ctx.quadraticCurveTo(hip[0] - 60, hip[1] - 20 + wave, hip[0] - 78, hip[1] + 30 + wave);
-    ctx.lineTo(hip[0] - 44, hip[1] + 26); ctx.lineTo(hip[0] - 22, hip[1] - 30);
+    ctx.quadraticCurveTo(hip[0] - 70, hip[1] + 40 + wave, hip[0] - 78, hip[1] + 150);
+    ctx.lineTo(hip[0] + 78, hip[1] + 150);
+    ctx.lineTo(hip[0] + 22, hip[1] - 30);
     ctx.closePath(); ctx.fill(); ctx.stroke();
   }
   ctx.restore();

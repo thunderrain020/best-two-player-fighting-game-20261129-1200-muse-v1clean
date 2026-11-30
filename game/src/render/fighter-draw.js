@@ -17,7 +17,8 @@ export const LAYER_CX = 270;
 export function poseFor(f, t) {
   const p = { lean: 6, crouch: 0, attack: 0, guard: false, hit: false, down: false, win: false, jump: false };
   const wob = Math.sin(t * 0.05 + f.idlePhase) * 2;
-  p.lean = 6 + wob;
+  const baseLean = f.def.id === 'kaelen' ? 20 : 6;
+  p.lean = baseLean + wob;
   if (f.pose === 'attack' && f.move) {
     const ph = f.moveT < f.move.s ? 0 : f.moveT < f.move.s + f.move.a ? 1 : 0.5;
     p.attack = ph; p.lean = ph === 1 ? 20 : 14;
@@ -32,7 +33,7 @@ export function poseFor(f, t) {
 }
 function joints(f, pose, t) {
   const def = f.def;
-  const crouchDrop = pose.crouch ? 26 : 0;
+  const crouchDrop = pose.crouch || def.build === 'crouched' ? 26 : 0;
   const hipOff = { broad: 12, stocky: 6, lean: -6, tall: -12, slim: 0, crouched: 25 }[def.build] || 0;
   const hipY = -195 + crouchDrop + hipOff;
   const shY = hipY - 135;
@@ -85,8 +86,11 @@ export function drawFighterLayer(f, pose, t) {
   if (pose.down) { drawDowned(c, f, t); c.restore(); return f._layer; }
   const j = joints(f, pose, t);
   drawCloth(c, f, j.hip, t);
-  drawLeg(c, j.hipL, j.kneeB, j.footB, f.def, true);
-  drawLeg(c, j.hipR, j.kneeF, j.footF, f.def, false);
+  // Bram (kiln-door panel) and Vespera (floating bell-cowl) have no legs.
+  if (f.def.id !== 'bram' && f.def.id !== 'vespera') {
+    drawLeg(c, j.hipL, j.kneeB, j.footB, f.def, true);
+    drawLeg(c, j.hipR, j.kneeF, j.footF, f.def, false);
+  }
   drawArm(c, j.shB, j.elbowB, j.handB, f.def, true);
   drawTorso(c, j.hip, j.shC, f.def);
   // Neck first: jaw (head centre +10px) to the shoulder line, so heads never float.
@@ -102,7 +106,9 @@ export function drawFighter(ctx, f, pose, t, scale) {
   const s = scale || 1;
   const layer = drawFighterLayer(f, pose, t);
   const w = LAYER_W * s, h = LAYER_H * s;
-  ctx.drawImage(layer, f.x - LAYER_CX * s, FLOOR_Y - 472 * s, w, h);
+  // Vespera floats: her bell-cowl hangs 14px above the floor.
+  const lift = f.def.id === 'vespera' ? 14 : 0;
+  ctx.drawImage(layer, f.x - LAYER_CX * s, FLOOR_Y - 472 * s - lift, w, h);
   if (f.flash > 0) {
     const flash = makeLayer(LAYER_W, LAYER_H);
     const fc = flash.getContext('2d');
@@ -111,7 +117,7 @@ export function drawFighter(ctx, f, pose, t, scale) {
     fc.globalAlpha = 0.45;
     fc.fillStyle = '#FFE9A8';
     fc.fillRect(0, 0, LAYER_W, LAYER_H);
-    ctx.drawImage(flash, f.x - LAYER_CX * s, FLOOR_Y - 472 * s, w, h);
+    ctx.drawImage(flash, f.x - LAYER_CX * s, FLOOR_Y - 472 * s - lift, w, h);
   }
   contactShadow(ctx, f.x, 90 * s);
 }
@@ -119,5 +125,7 @@ export function fighterTopY(f) {
   // Analytic top: head centre -66px (h=38 head), plus headgear overhang per fighter.
   const gearTop = { sora: 0, kaelen: 18, bram: 0, yanmei: 12, vespera: 24, taro: 24 }[f.def.id] || 0;
   const hipOff = { broad: 12, stocky: 6, lean: -6, tall: -12, slim: 0, crouched: 25 }[f.def.build] || 0;
-  return FLOOR_Y - (368 + 66 + gearTop - hipOff);
+  const lift = f.def.id === 'vespera' ? 14 : 0;
+  const crouch = f.def.build === 'crouched' ? 26 : 0;
+  return FLOOR_Y - (368 + 66 + gearTop - hipOff + lift - crouch);
 }

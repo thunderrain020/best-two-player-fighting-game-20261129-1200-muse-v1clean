@@ -39,6 +39,11 @@ export function drawSelect(ctx, app, t, draft) {
   text(ctx, `${FIGHTERS[app.p1Pick].name}  VS  ${FIGHTERS[app.p2Pick].name}`, 640, 420, 20, '#FFF', 'center', 900);
   text(ctx, `STAGE: ${ARENAS[app.stagePick].name}  ·  BEST OF 3  ·  99s`, 640, 446, 14, '#C9BFA8', 'center', 700);
   text(ctx, 'ENTER — FIGHT     ·     T — TRAINING LAB     ·     C — MOVE CODEX', 640, 478, 14, '#FFE9A8', 'center', 800);
+  // Matchup line: each pick's longest-reach move, longer one first — never hardcoded.
+  const m1 = movesFor(FIGHTERS[app.p1Pick].id).reduce((a, b) => (b.reach > a.reach ? b : a));
+  const m2 = movesFor(FIGHTERS[app.p2Pick].id).reduce((a, b) => (b.reach > a.reach ? b : a));
+  const hi = m1.reach >= m2.reach ? m1 : m2, lo = m1.reach >= m2.reach ? m2 : m1;
+  text(ctx, `MATCHUP: ${hi.name} ${hi.reach.toFixed(1)}m OUT-RANGES ${lo.name} ${lo.reach.toFixed(1)}m`, 640, 498, 13, '#7FE8FF', 'center', 800);
   // P1 / P2 full-body previews + 5-row frame tables (x=40..360 & x=920..1240, y=96..540).
   drawPreview(ctx, app.p1Pick, 200, 1, t);
   drawPreview(ctx, app.p2Pick, 1080, -1, t);
