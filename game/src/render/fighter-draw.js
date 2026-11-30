@@ -47,8 +47,8 @@ function joints(f, pose, t) {
   const step = Math.sin(f.walkPhase) * 6;
   const j = {
     hip, hipL: [-26, hipY], hipR: [26, hipY], shF, shB, shC, head,
-    kneeF: [38, -95 + crouchDrop], footF: [58 + step, 0],
-    kneeB: [-30, -98 + crouchDrop], footB: [-52 - step, 0],
+    kneeF: [62, -95 + crouchDrop], footF: [58 + step, 0],
+    kneeB: [-30, -98 + crouchDrop], footB: [-72 - step, 0],
     shY, headY,
   };
   if (pose.attack === 1) {
@@ -66,7 +66,7 @@ function joints(f, pose, t) {
     j.elbowB = [-52, shY + 10]; j.handB = [-78, shY + 44];
   } else if (pose.win) {
     j.elbowF = [52, shY + 66]; j.handF = [56, hipY + 34];
-    j.elbowB = [-40, shY - 30]; j.handB = [-34, shY - 96];
+    j.elbowB = [-40, shY + 30]; j.handB = [-34, hipY + 34];
   } else {
     const sw = Math.sin(t * 0.05 + f.idlePhase) * 5;
     j.elbowF = [52, shY + 52]; j.handF = [46 + sw, shY + 96];
@@ -88,9 +88,10 @@ export function drawFighterLayer(f, pose, t) {
   drawLeg(c, j.hipR, j.kneeF, j.footF, f.def, false);
   drawArm(c, j.shB, j.elbowB, j.handB, f.def, true);
   drawTorso(c, j.hip, j.shC, f.def, pose.lean);
-  drawHead(c, f, j.head[0], j.head[1], rad(pose.lean), 1.12);
+  // Neck first: jaw (head centre +10px) to the shoulder line, so heads never float.
+  drawHead(c, f, j.head[0], j.head[1], rad(pose.lean), 1.12, j.shY - j.headY);
   drawArm(c, j.shF, j.elbowF, j.handF, f.def, false);
-  const wAngle = pose.attack === 1 ? -0.08 : pose.win ? 0.85 : pose.guard ? 0.3 : 0.55;
+  const wAngle = pose.attack === 1 ? -0.08 : pose.win ? 0.35 : pose.guard ? 0.3 : 0.55;
   drawWeapon(c, f, j.handF, wAngle);
   c.restore();
   return f._layer;

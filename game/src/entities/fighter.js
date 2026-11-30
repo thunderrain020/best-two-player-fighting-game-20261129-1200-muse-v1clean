@@ -14,7 +14,7 @@ export function makeFighter(defId, side, x) {
   const def = fighterById(defId);
   return {
     def, side, x, y: FLOOR_Y, vx: 0, vy: 0, facing: side === 0 ? 1 : -1,
-    hp: 1000, maxHp: 1000, guard: 100, heat: 0, heatTier: 0,
+    hp: 1000, maxHp: 1000, guard: 100, heat: 0, heatTier: 0, reads: 0,
     pose: POSE_IDLE, poseT: 0, move: null, moveT: 0, moveKind: null,
     blocking: false, crouching: false, airborne: false,
     hitstun: 0, blockstun: 0, flash: 0, combo: 0, comboDmg: 0,

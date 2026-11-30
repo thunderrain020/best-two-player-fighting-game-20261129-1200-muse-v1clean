@@ -38,12 +38,29 @@ function drawFighterHud(ctx, f, x, dir) {
   // Guard bar (thin, under HP).
   ctx.fillStyle = '#2A2A30'; ctx.fillRect(x0, 72, w, 7);
   ctx.fillStyle = '#7FB3C8'; ctx.fillRect(x0 + (dir === 1 ? 0 : w * (1 - guardBarFrac(f))), 72, w * guardBarFrac(f), 7);
-  // Heat bar: 3 tiers.
-  ctx.fillStyle = '#2A2018'; ctx.fillRect(x0, 83, w, 10);
+  // Heat bar: 3 tiers, 16px tall with ticks + 14px bold tier label.
+  ctx.fillStyle = '#2A2018'; ctx.fillRect(x0, 82, w, 16);
   ctx.fillStyle = heatColor(f);
-  ctx.fillRect(x0 + (dir === 1 ? 0 : w * (1 - heatFrac(f))), 83, w * heatFrac(f), 10);
-  for (let i = 1; i < 3; i++) { ctx.fillStyle = '#1A1614'; ctx.fillRect(x0 + (w / 3) * i - 1, 83, 2, 10); }
-  text(ctx, heatName(f), dir === 1 ? x0 + w + 8 : x0 - 8, 93, 11, heatColor(f), dir === 1 ? 'left' : 'right', 900);
+  ctx.fillRect(x0 + (dir === 1 ? 0 : w * (1 - heatFrac(f))), 82, w * heatFrac(f), 16);
+  for (let i = 1; i < 3; i++) { ctx.fillStyle = '#1A1614'; ctx.fillRect(x0 + (w / 3) * i - 1, 82, 2, 16); }
+  ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.strokeRect(x0, 82, w, 16);
+  text(ctx, heatName(f), dir === 1 ? x0 + w + 8 : x0 - 8, 96, 14, heatColor(f), dir === 1 ? 'left' : 'right', 900);
+  // SUPER READY pill on the heat row when tier >= 1.
+  if (f.heatTier >= 1) {
+    const px = dir === 1 ? x0 + w - 110 : x0;
+    pill(ctx, px, 82, 110, 18, '#1A1614', heatColor(f));
+    text(ctx, 'SUPER READY', px + 55, 96, 11, heatColor(f), 'center', 900);
+  }
+  // READ diamonds: 3 x 12px at y=100 by the HP bar, plus READ n/3.
+  const reads = f.reads || 0;
+  const dx0 = dir === 1 ? x0 + 6 : x0 + w - 6;
+  for (let i = 0; i < 3; i++) {
+    const cx = dir === 1 ? dx0 + i * 18 : dx0 - i * 18;
+    ctx.fillStyle = i < reads ? '#59D8E8' : '#3A2A24';
+    ctx.beginPath(); ctx.moveTo(cx, 94); ctx.lineTo(cx + 6, 101); ctx.lineTo(cx, 108); ctx.lineTo(cx - 6, 101); ctx.closePath(); ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.stroke();
+  }
+  text(ctx, `READ ${reads}/3`, dir === 1 ? dx0 + 58 : dx0 - 58, 105, 11, '#E8DCC8', dir === 1 ? 'left' : 'right', 700);
 }
 export function drawRoundBanner(ctx, label, sub) {
   ctx.fillStyle = 'rgba(12,10,10,0.6)'; ctx.fillRect(440, 300, 400, 110);

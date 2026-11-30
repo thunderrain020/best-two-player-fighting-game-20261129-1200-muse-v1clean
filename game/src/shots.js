@@ -25,6 +25,8 @@ export function stageShot(name) {
     const sora = makeFighter('sora', 0, 470);
     const kaelen = makeFighter('kaelen', 1, 745);
     sora.hp = 820; kaelen.hp = 610;
+    sora.heat = 210; sora.heatTier = 2; sora.reads = 2; // BLAZE + SUPER READY
+    kaelen.heat = 120; kaelen.heatTier = 1; kaelen.reads = 1; // EMBER
     startMove(sora, 'heavy'); sora.moveT = 10; // active frame of WRENCH CLEAVE
     kaelen.pose = 'hit'; kaelen.poseT = 4; kaelen.flash = 10;
     m.fighters = [sora, kaelen];
@@ -40,7 +42,8 @@ export function stageShot(name) {
     const bram = makeFighter('bram', 0, 440);
     const yanmei = makeFighter('yanmei', 1, 830);
     bram.pose = 'guard'; bram.poseT = 6; bram.hp = 940;
-    yanmei.hp = 880;
+    bram.heat = 310; bram.heatTier = 3; bram.reads = 3; // INFERNO + SUPER READY
+    yanmei.hp = 880; yanmei.reads = 1;
     startMove(yanmei, 'heavy'); yanmei.moveT = 12; // active frame of CENSER SWING
     yanmei.lastMoveName = 'CENSER SWING';
     m.fighters = [bram, yanmei];
@@ -59,7 +62,7 @@ export function stageShot(name) {
   m.stage = stageByIndex(3);
   const sora = makeFighter('sora', 0, 335);
   const kaelen = makeFighter('kaelen', 1, 770);
-  sora.pose = 'win'; sora.poseT = 20; sora.hp = 540;
+  sora.pose = 'win'; sora.poseT = 20; sora.hp = 540; sora.reads = 3;
   kaelen.pose = 'down'; kaelen.poseT = 40; kaelen.hp = 0;
   m.fighters = [sora, kaelen];
   m.rounds.wins = [2, 1]; m.rounds.winner = 0; m.rounds.over = true;

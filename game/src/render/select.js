@@ -7,7 +7,7 @@ import { drawFighterLayer, poseFor, LAYER_W, LAYER_CX } from './fighter-draw.js'
 import { makeFighter } from '../entities/fighter.js';
 export function drawSelect(ctx, app, t, draft) {
   outlineText(ctx, 'CHOOSE YOUR DUELISTS', 640, 62, 40, '#FFE9A8', 'center', 900);
-  text(ctx, 'P1 — WASD + F/G/H/T/R      ·      P2 — ARROWS + J/K/L/U/O', 640, 88, 14, '#C9BFA8', 'center', 700);
+  text(ctx, 'P1 — WASD + F/G/H/T/R      ·      P2 — ARROWS + J/K/L/U/O', 640, 78, 14, '#C9BFA8', 'center', 700);
   // 6 portrait cards in a 2x3 centre grid (x=380..900, y=96..340).
   const cw = 164, ch = 112, gap = 14;
   for (let i = 0; i < 6; i++) {
