@@ -1,0 +1,46 @@
+// Stage renderer: sky + glow, mid-ground props + bright mist band, floor, foreground.
+import { W, H, FLOOR_Y } from '../core/constants.js';
+import { drawMidProps, drawForeground } from './stage-props.js';
+export function drawStage(ctx, stage, t, dim) {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, stage.sky[0]); g.addColorStop(0.55, stage.sky[1]); g.addColorStop(1, stage.sky[2]);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  drawSkyGlow(ctx, stage, t);
+  drawMidProps(ctx, stage, t);
+  // Bright mist band behind the fighters (y=160..620) so ink outlines pop.
+  ctx.fillStyle = stage.mist; ctx.fillRect(0, 160, W, 460);
+  ctx.fillStyle = 'rgba(255,244,220,0.10)'; ctx.fillRect(0, 160, W, 460);
+  drawFloor(ctx, stage, t);
+  drawForeground(ctx, stage, t);
+  if (dim) { ctx.fillStyle = 'rgba(10,12,24,0.35)'; ctx.fillRect(0, 0, W, H); }
+}
+function drawSkyGlow(ctx, stage, t) {
+  const cx = stage.id === 'pagoda' ? 960 : 300;
+  const cy = stage.id === 'pagoda' ? 150 : 170;
+  const r = 150 + Math.sin(t * 0.01) * 6;
+  const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, r);
+  g.addColorStop(0, stage.glow); g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.globalAlpha = 0.75; ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+  ctx.globalAlpha = 1;
+}
+function drawFloor(ctx, stage, t) {
+  const g = ctx.createLinearGradient(0, FLOOR_Y - 40, 0, H);
+  g.addColorStop(0, stage.floor); g.addColorStop(1, stage.floorDark);
+  ctx.fillStyle = g; ctx.fillRect(0, FLOOR_Y - 40, W, H - FLOOR_Y + 40);
+  ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 2;
+  for (let i = 0; i < 9; i++) { const y = FLOOR_Y - 20 + i * 12; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  if (stage.id === 'wharf') {
+    ctx.fillStyle = 'rgba(255,220,160,0.18)';
+    for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.ellipse(220 + i * 220, 672, 90, 10, 0, 0, Math.PI * 2); ctx.fill(); }
+  }
+  if (stage.id === 'forge') {
+    ctx.fillStyle = 'rgba(255,110,40,0.35)';
+    ctx.beginPath(); ctx.ellipse(640, 690, 420, 18, 0, 0, Math.PI * 2); ctx.fill();
+  }
+  void t;
+}
+export function contactShadow(ctx, x, w) {
+  ctx.fillStyle = 'rgba(0,0,0,0.45)';
+  ctx.beginPath(); ctx.ellipse(x, FLOOR_Y + 4, w, 10, 0, 0, Math.PI * 2); ctx.fill();
+}
