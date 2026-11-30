@@ -1,35 +1,38 @@
-// 3-layer impact FX: (1) hit-flash (in fighter-draw), (2) curved weapon smear +
-// dual shockwave rings, (3) mixed particle burst (needles, smoke, shards).
+// 3-layer impact FX: (1) hit-flash (in fighter-draw), (2) 12-point starburst at
+// contact, drawn BEHIND the attacker's weapon (see draw.js order) so it never
+// hides the weapon or washes the defender pale, (3) mixed particle burst.
 import { INK } from '../core/constants.js';
-export function drawSmear(ctx, smear) {
+export function drawStarburst(ctx, smear, dmg) {
   if (!smear || smear.t <= 0) return;
   const a = Math.max(0, smear.t / 12);
-  const x = smear.x, y = smear.y, dir = smear.dir || 1;
+  const x = smear.x, y = smear.y;
   ctx.save();
   ctx.globalAlpha = a;
-  ctx.translate(x, y); ctx.scale(dir * 1.35, 1.35);
-  // Wide tapered crescent slash, ~190px across at full scale.
+  // 12-point starburst, r=70: #FFE9A8 core to #FF6A2A outer.
+  const g = ctx.createRadialGradient(x, y, 4, x, y, 70);
+  g.addColorStop(0, '#FFE9A8'); g.addColorStop(0.55, '#FFC95C'); g.addColorStop(1, '#FF6A2A');
   ctx.beginPath();
-  ctx.moveTo(-70, -30);
-  ctx.quadraticCurveTo(0, -70, 70, -10);
-  ctx.quadraticCurveTo(20, -20, -20, 10);
-  ctx.quadraticCurveTo(-50, 0, -70, -30);
+  for (let i = 0; i < 24; i++) {
+    const r = i % 2 === 0 ? 70 : 26;
+    const ang = (i / 24) * Math.PI * 2 - Math.PI / 2;
+    const px = x + Math.cos(ang) * r, py = y + Math.sin(ang) * r;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
   ctx.closePath();
-  ctx.fillStyle = '#FFE9A8'; ctx.fill();
-  ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(-60, 10);
-  ctx.quadraticCurveTo(0, -30, 60, 20);
-  ctx.lineWidth = 7; ctx.strokeStyle = '#FFF3C8'; ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(-52, 22);
-  ctx.quadraticCurveTo(0, -12, 52, 30);
-  ctx.lineWidth = 3; ctx.strokeStyle = '#FF9A2A'; ctx.stroke();
-  // Dual concentric shockwave rings.
-  ctx.beginPath(); ctx.arc(0, 0, 34 + (1 - a) * 40, 0, Math.PI * 2);
-  ctx.lineWidth = 4; ctx.strokeStyle = '#FFD27A'; ctx.stroke();
-  ctx.beginPath(); ctx.arc(0, 0, 18 + (1 - a) * 26, 0, Math.PI * 2);
-  ctx.lineWidth = 2; ctx.strokeStyle = '#FFF'; ctx.stroke();
+  ctx.fillStyle = g; ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
+  // Hot core.
+  ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI * 2);
+  ctx.fillStyle = '#FFF6D8'; ctx.fill();
+  // 48px bold damage numerals above the burst, ink-outlined.
+  if (dmg != null) {
+    ctx.font = '900 48px "Trebuchet MS", sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    ctx.lineWidth = 7; ctx.strokeStyle = INK;
+    ctx.strokeText(String(dmg), x, y - 92);
+    ctx.fillStyle = '#FFE9A8';
+    ctx.fillText(String(dmg), x, y - 92);
+  }
   ctx.restore();
 }
 export function drawParticles(ctx, list) {

@@ -6,6 +6,7 @@ export function drawStage(ctx, stage, t, dim) {
   g.addColorStop(0, stage.sky[0]); g.addColorStop(0.55, stage.sky[1]); g.addColorStop(1, stage.sky[2]);
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   drawSkyGlow(ctx, stage, t);
+  drawFarGlow(ctx, stage);
   drawMidProps(ctx, stage, t);
   // Bright mist band behind the fighters (y=160..620) so ink outlines pop.
   ctx.fillStyle = stage.mist; ctx.fillRect(0, 160, W, 460);
@@ -17,11 +18,19 @@ export function drawStage(ctx, stage, t, dim) {
 function drawSkyGlow(ctx, stage, t) {
   const cx = stage.id === 'pagoda' ? 960 : 300;
   const cy = stage.id === 'pagoda' ? 150 : 170;
-  const r = 150 + Math.sin(t * 0.01) * 6;
+  const r = 220 + Math.sin(t * 0.01) * 6;
   const g = ctx.createRadialGradient(cx, cy, 10, cx, cy, r);
   g.addColorStop(0, stage.glow); g.addColorStop(1, 'rgba(255,255,255,0)');
   ctx.globalAlpha = 0.75; ctx.fillStyle = g;
   ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+  ctx.globalAlpha = 1;
+}
+function drawFarGlow(ctx, stage) {
+  // Far glow layer behind the fighters, per arena: wide soft halo at y=170.
+  const g = ctx.createRadialGradient(640, 170, 20, 640, 170, 430);
+  g.addColorStop(0, stage.glow); g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.globalAlpha = 0.30; ctx.fillStyle = g;
+  ctx.beginPath(); ctx.arc(640, 170, 430, 0, Math.PI * 2); ctx.fill();
   ctx.globalAlpha = 1;
 }
 function drawFloor(ctx, stage, t) {
@@ -30,6 +39,15 @@ function drawFloor(ctx, stage, t) {
   ctx.fillStyle = g; ctx.fillRect(0, FLOOR_Y - 40, W, H - FLOOR_Y + 40);
   ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 2;
   for (let i = 0; i < 9; i++) { const y = FLOOR_Y - 20 + i * 12; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+  // Vertical plank gaps, staggered per row so the floor reads as planks.
+  ctx.strokeStyle = 'rgba(0,0,0,0.3)';
+  for (let i = 0; i < 9; i++) {
+    const y0 = FLOOR_Y - 20 + i * 12;
+    const off = (i % 2) * 90;
+    for (let x = off; x < W; x += 180) {
+      ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y0 + 12); ctx.stroke();
+    }
+  }
   if (stage.id === 'wharf') {
     ctx.fillStyle = 'rgba(255,220,160,0.18)';
     for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.ellipse(220 + i * 220, 672, 90, 10, 0, 0, Math.PI * 2); ctx.fill(); }

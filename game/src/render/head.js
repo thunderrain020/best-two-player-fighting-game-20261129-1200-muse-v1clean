@@ -3,8 +3,8 @@
 import { INK } from '../core/constants.js';
 export function drawHead(ctx, f, hx, hy, lean, scale) {
   const def = f.def;
-  const w = def.build === 'broad' ? 30 : 26;
-  const h = 34;
+  const w = def.build === 'broad' ? 34 : 30;
+  const h = 38;
   ctx.save();
   ctx.translate(hx, hy);
   ctx.rotate(lean * 0.5);
@@ -27,10 +27,10 @@ export function drawHead(ctx, f, hx, hy, lean, scale) {
   ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fill();
   ctx.beginPath(); ctx.moveTo(w * 0.7, -h + 2); ctx.quadraticCurveTo(w * 0.9, -h - 8, w * 0.6, -h - 20);
   ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,240,210,0.8)'; ctx.stroke();
-  // Brow + two distinct eyes (never 1-dot eyes).
-  ctx.lineWidth = 3; ctx.strokeStyle = INK;
-  ctx.beginPath(); ctx.moveTo(-w * 0.55, -h - 2); ctx.lineTo(-w * 0.1, -h - 5); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(w * 0.1, -h - 5); ctx.lineTo(w * 0.55, -h - 2); ctx.stroke();
+  // Brow + two distinct eyes (8x5px eyes, 3.5px pupils — never 1-dot eyes).
+  ctx.lineWidth = 4; ctx.strokeStyle = INK;
+  ctx.beginPath(); ctx.moveTo(-w * 0.6, -h - 4); ctx.lineTo(-w * 0.08, -h - 7); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(w * 0.08, -h - 7); ctx.lineTo(w * 0.6, -h - 4); ctx.stroke();
   drawEye(ctx, -w * 0.38, -h + 6, 1);
   drawEye(ctx, w * 0.38, -h + 6, 1);
   // Mouth: small determined line.
@@ -40,10 +40,10 @@ export function drawHead(ctx, f, hx, hy, lean, scale) {
 }
 function drawEye(ctx, x, y, dir) {
   ctx.fillStyle = '#FFF';
-  ctx.beginPath(); ctx.ellipse(x, y, 5.5, 3.6, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x, y, 8, 5, 0, 0, Math.PI * 2); ctx.fill();
   ctx.lineWidth = 2; ctx.strokeStyle = INK; ctx.stroke();
   ctx.fillStyle = '#20242A';
-  ctx.beginPath(); ctx.arc(x + 1.5 * dir, y, 2.4, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(x + 1.5 * dir, y, 3.5, 0, Math.PI * 2); ctx.fill();
 }
 function drawGear(ctx, f, w, h) {
   const def = f.def;

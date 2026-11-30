@@ -71,4 +71,20 @@ export function drawForeground(ctx, stage, t) {
     ctx.strokeStyle = '#14100E'; ctx.lineWidth = 5;
     ctx.beginPath(); ctx.moveTo(1050, 60); ctx.lineTo(1050, 300); ctx.stroke();
   }
+  if (stage.id === 'garden') {
+    // Near-silhouette bushes + stones at the bottom corners.
+    ctx.fillStyle = '#16241A';
+    ctx.beginPath(); ctx.moveTo(0, 720); ctx.lineTo(0, 650); ctx.quadraticCurveTo(110, 610, 210, 660); ctx.lineTo(250, 720); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(1280, 720); ctx.lineTo(1280, 650); ctx.quadraticCurveTo(1170, 610, 1070, 660); ctx.lineTo(1030, 720); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.arc(60, 700, 26, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(1220, 700, 26, 0, Math.PI * 2); ctx.fill();
+  }
+  if (stage.id === 'market') {
+    // Near-silhouette stall posts + awning corners at the frame edges.
+    ctx.fillStyle = '#1E1218';
+    ctx.fillRect(0, 580, 70, 140); ctx.fillRect(1210, 580, 70, 140);
+    ctx.beginPath(); ctx.moveTo(0, 580); ctx.lineTo(90, 580); ctx.lineTo(45, 540); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(1190, 580); ctx.lineTo(1280, 580); ctx.lineTo(1235, 540); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#3A2430'; ctx.fillRect(8, 640, 54, 40); ctx.fillRect(1218, 640, 54, 40);
+  }
 }

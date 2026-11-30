@@ -1,6 +1,8 @@
 // Axis-aligned hitboxes: hurtbox (body), active hitbox (attack), pushbox (spacing).
+import { torsoHalfWidth } from '../render/limbs.js';
 export function hurtbox(f) {
-  const w = f.def.build === 'broad' ? 96 : f.def.build === 'crouched' ? 88 : 78;
+  // Hurtbox hugs the widened torso: full torso width per build.
+  const w = torsoHalfWidth(f.def) * 2;
   const h = f.pose === 'down' ? 90 : f.crouching ? 300 : 400;
   const top = f.pose === 'down' ? f.y - 90 : f.y - h;
   return { x: f.x - w / 2, y: top, w, h, kind: 'hurt' };

@@ -4,7 +4,7 @@ import { SCREEN_TITLE, SCREEN_SELECT, SCREEN_DUEL, SCREEN_TRAINING, SCREEN_CODEX
 import { clear } from './render/canvas.js';
 import { drawStage } from './render/stage.js';
 import { drawFighter, poseFor } from './render/fighter-draw.js';
-import { drawSmear, drawParticles } from './render/fx.js';
+import { drawStarburst, drawParticles } from './render/fx.js';
 import { drawHud, drawRoundBanner } from './render/hud.js';
 import { drawCallouts, drawFramePill } from './render/callouts.js';
 import { drawSelect } from './render/select.js';
@@ -41,9 +41,11 @@ function drawDuel(G, t) {
   drawStage(ctx, match.stage, t, false);
   emberDrift(embers, rng, 1280, 200, 620, 14);
   drawParticles(ctx, embers);
+  // Starburst BEFORE the fighters: behind the attacker's weapon, so it never
+  // hides the wrench or washes the defender pale. Numerals = combo damage.
+  drawStarburst(ctx, match.smear, match.combo ? String(match.combo.dmg) : null);
   drawFighter(ctx, a, poseFor(a, t), t, 1);
   drawFighter(ctx, b, poseFor(b, t), t, 1);
-  drawSmear(ctx, match.smear);
   drawParticles(ctx, match.particles);
   drawHud(ctx, match.rounds, match.stage, match.timer, a, b);
   drawCallouts(ctx, match);

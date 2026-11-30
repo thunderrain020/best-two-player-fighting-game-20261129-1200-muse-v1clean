@@ -9,6 +9,11 @@ import { drawWeapon, drawCloth } from './weapons.js';
 import { drawDowned } from './downed.js';
 import { contactShadow } from './stage.js';
 import { rad } from '../core/math.js';
+// Fighter layer: 540 wide so the 120px wrench and the downed body (which
+// span ~270px from centre) are never clipped by the layer edge.
+export const LAYER_W = 540;
+export const LAYER_H = 480;
+export const LAYER_CX = 270;
 export function poseFor(f, t) {
   const p = { lean: 6, crouch: 0, attack: 0, guard: false, hit: false, down: false, win: false, jump: false };
   const wob = Math.sin(t * 0.05 + f.idlePhase) * 2;
@@ -28,7 +33,7 @@ export function poseFor(f, t) {
 function joints(f, pose, t) {
   const def = f.def;
   const crouchDrop = pose.crouch ? 26 : 0;
-  const hipY = -195 + crouchDrop + (def.build === 'crouched' ? 15 : 0);
+  const hipY = -195 + crouchDrop + (def.build === 'crouched' ? 25 : 0);
   const shY = hipY - 135;
   const headY = shY - 38 + (def.build === 'crouched' ? 15 : 0);
   const lean = rad(pose.lean);
@@ -70,11 +75,11 @@ function joints(f, pose, t) {
   return j;
 }
 export function drawFighterLayer(f, pose, t) {
-  if (!f._layer) f._layer = makeLayer(340, 480);
+  if (!f._layer) f._layer = makeLayer(LAYER_W, LAYER_H);
   const c = f._layer.getContext('2d');
-  c.clearRect(0, 0, 340, 480);
+  c.clearRect(0, 0, LAYER_W, LAYER_H);
   c.save();
-  c.translate(170, 472);
+  c.translate(LAYER_CX, 472);
   c.scale(f.facing, 1);
   if (pose.down) { drawDowned(c, f, t); c.restore(); return f._layer; }
   const j = joints(f, pose, t);
@@ -94,23 +99,23 @@ function ctxFill(c, def) { void c; void def; }
 export function drawFighter(ctx, f, pose, t, scale) {
   const s = scale || 1;
   const layer = drawFighterLayer(f, pose, t);
-  const w = 340 * s, h = 480 * s;
-  ctx.drawImage(layer, f.x - w / 2, FLOOR_Y - 472 * s, w, h);
+  const w = LAYER_W * s, h = LAYER_H * s;
+  ctx.drawImage(layer, f.x - LAYER_CX * s, FLOOR_Y - 472 * s, w, h);
   if (f.flash > 0) {
-    const flash = makeLayer(340, 480);
+    const flash = makeLayer(LAYER_W, LAYER_H);
     const fc = flash.getContext('2d');
     fc.drawImage(layer, 0, 0);
     fc.globalCompositeOperation = 'source-atop';
     fc.globalAlpha = 0.45;
     fc.fillStyle = '#FFE9A8';
-    fc.fillRect(0, 0, 340, 480);
-    ctx.drawImage(flash, f.x - w / 2, FLOOR_Y - 472 * s, w, h);
+    fc.fillRect(0, 0, LAYER_W, LAYER_H);
+    ctx.drawImage(flash, f.x - LAYER_CX * s, FLOOR_Y - 472 * s, w, h);
   }
   contactShadow(ctx, f.x, 90 * s);
 }
 export function fighterTopY(f) {
-  // Analytic top: head centre -62px, plus headgear overhang per fighter.
+  // Analytic top: head centre -66px (h=38 head), plus headgear overhang per fighter.
   const gearTop = { sora: 0, kaelen: 18, bram: 0, yanmei: 12, vespera: 24, taro: 24 }[f.def.id] || 0;
-  const crouch = f.def.build === 'crouched' ? 15 : 0;
-  return FLOOR_Y - (368 + 62 + gearTop - crouch);
+  const crouch = f.def.build === 'crouched' ? 25 : 0;
+  return FLOOR_Y - (368 + 66 + gearTop - crouch);
 }

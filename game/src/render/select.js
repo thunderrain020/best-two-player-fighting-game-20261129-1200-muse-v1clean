@@ -3,7 +3,7 @@ import { FIGHTERS } from '../data/fighters.js';
 import { ARENAS } from '../data/arenas.js';
 import { movesFor } from '../data/moves.js';
 import { text, outlineText, pill, panel } from './text.js';
-import { drawFighterLayer, poseFor } from './fighter-draw.js';
+import { drawFighterLayer, poseFor, LAYER_W, LAYER_CX } from './fighter-draw.js';
 import { makeFighter } from '../entities/fighter.js';
 export function drawSelect(ctx, app, t, draft) {
   outlineText(ctx, 'CHOOSE YOUR DUELISTS', 640, 62, 40, '#FFE9A8', 'center', 900);
@@ -52,7 +52,7 @@ function drawPreview(ctx, idx, cx, facing, t) {
   const pose = poseFor(f, t);
   const layer = drawFighterLayer(f, pose, t);
   const s = 0.52;
-  ctx.drawImage(layer, cx - (170 * s), 340 - 472 * s, 340 * s, 480 * s);
+  ctx.drawImage(layer, cx - (LAYER_CX * s), 340 - 472 * s, LAYER_W * s, 480 * s);
   text(ctx, FIGHTERS[idx].name.toUpperCase(), cx, 356, 16, '#FFF', 'center', 900);
 }
 function drawFrameTable(ctx, idx, x, title) {

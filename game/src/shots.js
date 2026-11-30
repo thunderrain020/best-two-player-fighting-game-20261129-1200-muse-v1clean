@@ -32,7 +32,7 @@ export function stageShot(name) {
     m.callout = { text: 'COUNTER! +180', side: 'left', t: 55 };
     m.combo = { who: 0, hits: 5, dmg: 184, t: 70 };
     m.smear = { x: 610, y: 375, t: 12, dir: 1 };
-    burst(m.particles, 610, 375, 2024, 16);
+    burst(m.particles, 610, 375, 2024, 28);
     return { match: m, screen: 'duel' };
   }
   if (name === 'guard') {

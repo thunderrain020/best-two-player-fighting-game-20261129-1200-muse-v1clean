@@ -52,7 +52,7 @@ export function tryHit(att, def, match, clock, audio) {
     match.combo = { who: att.side, hits: att.combo, dmg: att.comboDmg, t: 70 };
     if (counter) match.callout = { text: 'COUNTER! +' + dmg, side: 'left', t: 55 };
     gainHeat(att, 18 + move.dmg / 8); gainHeat(def, 8);
-    burst(match.particles, (att.x + def.x) / 2, def.y - 260, 1000 + att.combo * 31, 16);
+    burst(match.particles, (att.x + def.x) / 2, def.y - 260, 1000 + att.combo * 31, 28);
     match.smear = { x: (att.x + def.x) / 2, y: def.y - 260, t: 12, dir: att.facing };
     freeze(clock, HITSTOP);
     sfxHit(audio);

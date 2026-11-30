@@ -8,14 +8,14 @@ export function drawWeapon(ctx, f, hand, angle) {
   ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.lineJoin = 'round';
   if (def.weapon === 'wrench') {
     ctx.fillStyle = '#8A8F96';
-    ctx.beginPath(); ctx.roundRect(-6, -9, 80, 18, 8); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.arc(80, 0, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#2A2018'; ctx.beginPath(); ctx.arc(80, 0, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(-6, -9, 120, 18, 8); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(120, 0, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#2A2018'; ctx.beginPath(); ctx.arc(120, 0, 7, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#D9A441'; ctx.beginPath(); ctx.arc(10, 0, 4, 0, Math.PI * 2); ctx.fill();
   } else if (def.weapon === 'claws') {
     ctx.strokeStyle = '#C8D2DC'; ctx.lineWidth = 6; ctx.lineCap = 'round';
     for (let i = -1; i <= 1; i++) {
-      ctx.beginPath(); ctx.moveTo(0, i * 8); ctx.quadraticCurveTo(32, i * 10 - 8, 52, i * 11 - 20); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, i * 8); ctx.quadraticCurveTo(48, i * 10 - 8, 72, i * 11 - 20); ctx.stroke();
     }
   } else if (def.weapon === 'buckler') {
     ctx.fillStyle = '#7A6A55';
@@ -26,11 +26,15 @@ export function drawWeapon(ctx, f, hand, angle) {
       ctx.beginPath(); ctx.arc(10 + Math.cos(a) * 18, Math.sin(a) * 18, 3, 0, Math.PI * 2); ctx.fill();
     }
   } else if (def.weapon === 'censer') {
+    // Censer gourd, 34 wide x 42 tall: two bulbs + cap on a chain, never a paddle.
     ctx.strokeStyle = '#8A6A2A'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(22, 18); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(34, 18); ctx.stroke();
     ctx.fillStyle = '#D9B84A';
-    ctx.beginPath(); ctx.ellipse(42, 32, 20, 25, 0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#8A8F96'; ctx.beginPath(); ctx.arc(42, 6, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(46, 24, 11, 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(46, 38, 17, 13, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#8A8F96'; ctx.beginPath(); ctx.arc(46, 11, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = INK; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(46, 32); ctx.lineTo(46, 36); ctx.stroke();
   } else if (def.weapon === 'halberd') {
     ctx.fillStyle = '#6B4A2A'; ctx.beginPath(); ctx.roundRect(-5, -110, 10, 150, 4); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#C9A227';
@@ -54,10 +58,18 @@ export function drawCloth(ctx, f, hip, t) {
     ctx.fillStyle = '#59D8E8';
     ctx.beginPath();
     ctx.moveTo(hip[0] - 20, hip[1] - 130);
-    ctx.quadraticCurveTo(hip[0] - 100, hip[1] - 118 + wave, hip[0] - 172, hip[1] - 86 + wave);
-    ctx.quadraticCurveTo(hip[0] - 100, hip[1] - 74 + wave, hip[0] - 24, hip[1] - 106);
+    ctx.quadraticCurveTo(hip[0] - 110, hip[1] - 118 + wave, hip[0] - 190, hip[1] - 86 + wave);
+    ctx.quadraticCurveTo(hip[0] - 110, hip[1] - 74 + wave, hip[0] - 24, hip[1] - 106);
     ctx.closePath(); ctx.fill(); ctx.stroke();
   } else if (def.id === 'yanmei') {
+    // Robe flare to the floor, behind the legs; then the talisman ribbon.
+    ctx.fillStyle = def.cloth;
+    ctx.beginPath();
+    ctx.moveTo(hip[0] - 24, hip[1] - 6);
+    ctx.lineTo(hip[0] + 24, hip[1] - 6);
+    ctx.lineTo(hip[0] + 48, hip[1] + 196);
+    ctx.lineTo(hip[0] - 48, hip[1] + 196);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#D9B84A';
     ctx.beginPath();
     ctx.moveTo(hip[0] - 16, hip[1] - 140);
