@@ -3,10 +3,10 @@ import { text, outlineText, panel, pill } from './text.js';
 import { FIGHTERS } from '../data/fighters.js';
 import { movesFor } from '../data/moves.js';
 export function drawTrainingPanel(ctx, lines) {
-  panel(ctx, 36, 520, 420, 118, 'rgba(20,16,14,0.9)', '#7FE8FF');
+  panel(ctx, 36, 520, 300, 118, 'rgba(20,16,14,0.9)', '#7FE8FF');
   let y = 548;
   lines.forEach((line, i) => {
-    const wrapped = wrapLine(line, 46);
+    const wrapped = wrapLine(line, 34);
     wrapped.forEach((wline, j) => {
       text(ctx, wline, 52, y, i === 0 && j === 0 ? 16 : 14, i === 0 && j === 0 ? '#7FE8FF' : '#E8DCC8', 'left', i === 0 && j === 0 ? 900 : 700);
       y += 24;

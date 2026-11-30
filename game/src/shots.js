@@ -33,7 +33,7 @@ export function stageShot(name) {
     m.timer.t = 47;
     m.callout = { text: 'COUNTER! +180', side: 'left', t: 55 };
     m.combo = { who: 0, hits: 5, dmg: 184, t: 70 };
-    m.read = 'READ +1 · COUNTER! SORA CAUGHT KAELEN IN STARTUP — 5-HIT · 184 DMG';
+    m.read = 'READ +1 · COUNTER! SORA CAUGHT KAELEN IN STARTUP';
     m.smear = { x: 640, y: 400, t: 12, dir: 1 };
     burst(m.particles, 640, 400, 2024, 28);
     return { match: m, screen: 'duel' };

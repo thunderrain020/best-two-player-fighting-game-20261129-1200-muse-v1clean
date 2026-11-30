@@ -57,7 +57,6 @@ export function drawForeground(ctx, stage, t) {
     ctx.fillStyle = stage.glow;
     ctx.beginPath(); ctx.arc(35, 414, 20, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(1245, 414, 20, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(180, 140); ctx.lineTo(1100, 140); ctx.strokeStyle = 'rgba(20,16,14,0.6)'; ctx.lineWidth = 2; ctx.stroke();
   }
   if (stage.id === 'kiln') {
     ctx.fillStyle = '#7A4A3A';

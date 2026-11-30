@@ -22,7 +22,7 @@ function drawHitboxes(G) {
     ctx.strokeStyle = 'rgba(90,220,255,0.9)'; ctx.lineWidth = 2;
     ctx.strokeRect(hb.x, hb.y, hb.w, hb.h);
     const ab = activeHitbox(f);
-    if (ab) { ctx.fillStyle = 'rgba(255,60,40,0.55)'; ctx.fillRect(ab.x, ab.y, ab.w, ab.h); }
+    if (ab) { ctx.fillStyle = 'rgba(255,60,40,0.35)'; ctx.fillRect(ab.x, ab.y, ab.w, ab.h); }
   }
   const reach = (a.move ? a.move.reach : 1.5) * 100;
   ctx.save();
@@ -39,6 +39,13 @@ function drawDuel(G, t) {
   const { ctx, app, match, embers, rng } = G;
   const [a, b] = match.fighters;
   drawStage(ctx, match.stage, t, false);
+  // Combat-band scrim: dark gradient behind the fighters so they pop off
+  // the stage. Duel + training frames only (drawDuel is never used for KO /
+  // select / title / codex). Stage sky, mist, glow and outlines untouched.
+  const sc = ctx.createLinearGradient(300, 0, 980, 0);
+  sc.addColorStop(0, 'rgba(16,12,20,0)'); sc.addColorStop(120 / 680, 'rgba(16,12,20,0.50)');
+  sc.addColorStop(560 / 680, 'rgba(16,12,20,0.50)'); sc.addColorStop(1, 'rgba(16,12,20,0)');
+  ctx.fillStyle = sc; ctx.fillRect(300, 160, 680, 485);
   emberDrift(embers, rng, 1280, 200, 620, 14);
   drawParticles(ctx, embers);
   // Starburst BEFORE the fighters: behind the attacker's weapon, so it never
