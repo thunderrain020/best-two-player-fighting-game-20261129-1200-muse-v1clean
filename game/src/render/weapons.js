@@ -70,14 +70,11 @@ export function drawCloth(ctx, f, hip, t) {
     ctx.lineTo(hip[0] + 48, hip[1] + 196);
     ctx.lineTo(hip[0] - 48, hip[1] + 196);
     ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Sash charm at the hip, 16x30 with a 10px glyph — never above the shoulders.
     ctx.fillStyle = '#D9B84A';
-    ctx.beginPath();
-    ctx.moveTo(hip[0] - 16, hip[1] - 140);
-    ctx.quadraticCurveTo(hip[0] - 70, hip[1] - 150 + wave, hip[0] - 110, hip[1] - 120 + wave);
-    ctx.quadraticCurveTo(hip[0] - 60, hip[1] - 110, hip[0] - 18, hip[1] - 118);
-    ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#C93B32'; ctx.font = '800 13px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('福', hip[0] - 84, hip[1] - 118 + wave * 0.4);
+    ctx.beginPath(); ctx.roundRect(hip[0] + 18, hip[1] - 10, 16, 30, 3); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#C93B32'; ctx.font = '800 10px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('福', hip[0] + 26, hip[1] + 10);
   } else if (def.id === 'vespera') {
     ctx.fillStyle = def.cloth;
     ctx.beginPath();

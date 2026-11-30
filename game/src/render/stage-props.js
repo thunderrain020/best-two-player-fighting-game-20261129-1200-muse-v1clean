@@ -1,17 +1,17 @@
-// Stage props: mid-ground silhouettes (crane, furnace, moon, chains, lanterns,
-// stalls) and foreground props (lantern posts, tapestries, rain, anvil, barrel).
-// Far layer (0.35).
+// Stage props: far/mid/foreground.
 export function drawFarProps(ctx, stage) {
   ctx.save(); ctx.fillStyle = '#241A18'; ctx.strokeStyle = '#241A18';
   if (stage.props === 'crane') {
     ctx.globalAlpha = 0.35;
     for (const r of [[60, 240, 90, 140], [200, 200, 70, 180], [900, 220, 80, 160], [1050, 260, 120, 120], [150, 180, 10, 200], [1100, 200, 10, 180], [120, 170, 60, 10], [1080, 190, 60, 10]]) ctx.fillRect(r[0], r[1], r[2], r[3]);
   } else if (stage.props === 'furnace') {
-    ctx.globalAlpha = 0.35; ctx.fillStyle = '#1E1210';
-    ctx.beginPath(); ctx.arc(640, 330, 190, Math.PI, 0); ctx.fill();
-    ctx.fillRect(450, 330, 380, 90);
+    // Far arch as a ring drawn BEFORE the glow: 10px dark ring, 3px ember rim.
+    ctx.globalAlpha = 1; ctx.strokeStyle = '#2A1D17'; ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.arc(640, 330, 190, Math.PI, 0); ctx.stroke();
+    ctx.strokeStyle = '#FF8A3C'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(640, 330, 182, Math.PI, 0); ctx.stroke();
+    ctx.globalAlpha = 0.35; ctx.fillStyle = '#1E1210'; ctx.fillRect(450, 330, 380, 90);
   } else if (stage.props === 'moon') {
-    // Moon is a light disc: full alpha in the far layer.
     ctx.globalAlpha = 0.85; ctx.fillStyle = '#E8F0F8';
     ctx.beginPath(); ctx.arc(960, 150, 95, 0, Math.PI * 2); ctx.fill();
     ctx.globalAlpha = 0.35; ctx.strokeStyle = '#1B263B'; ctx.lineWidth = 5;
@@ -34,9 +34,9 @@ export function drawMidProps(ctx, stage, t) {
     ctx.beginPath(); ctx.moveTo(1020, 160); ctx.lineTo(1080, 110); ctx.lineTo(1140, 160); ctx.closePath(); ctx.fill();
     ctx.fillRect(880, 300, 260, 10);
   } else if (stage.props === 'furnace') {
-    const fg = ctx.createRadialGradient(640, 330, 20, 640, 330, 190);
+    const fg = ctx.createRadialGradient(640, 330, 20, 640, 330, 140);
     fg.addColorStop(0, '#FFD27A'); fg.addColorStop(0.5, '#FF7A2A'); fg.addColorStop(1, 'rgba(255,90,20,0)');
-    ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(640, 330, 190, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(640, 330, 140, 0, Math.PI * 2); ctx.fill();
     ctx.globalAlpha = 0.35;
     for (let i = 0; i < 8; i++) { ctx.fillRect(500 + i * 36, 340, 4, 70); }
   } else if (stage.props === 'moon') {
@@ -87,7 +87,6 @@ export function drawForeground(ctx, stage, t) {
     ctx.beginPath(); ctx.moveTo(1050, 60); ctx.lineTo(1050, 300); ctx.stroke();
   }
   if (stage.id === 'garden') {
-    // Near-silhouette bushes + stones at the bottom corners.
     ctx.fillStyle = '#16241A';
     ctx.beginPath(); ctx.moveTo(0, 720); ctx.lineTo(0, 650); ctx.quadraticCurveTo(110, 610, 210, 660); ctx.lineTo(250, 720); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.moveTo(1280, 720); ctx.lineTo(1280, 650); ctx.quadraticCurveTo(1170, 610, 1070, 660); ctx.lineTo(1030, 720); ctx.closePath(); ctx.fill();
@@ -95,7 +94,6 @@ export function drawForeground(ctx, stage, t) {
     ctx.beginPath(); ctx.arc(1220, 700, 26, 0, Math.PI * 2); ctx.fill();
   }
   if (stage.id === 'market') {
-    // Near-silhouette stall posts + awning corners at the frame edges.
     ctx.fillStyle = '#1E1218';
     ctx.fillRect(0, 580, 70, 140); ctx.fillRect(1210, 580, 70, 140);
     ctx.beginPath(); ctx.moveTo(0, 580); ctx.lineTo(90, 580); ctx.lineTo(45, 540); ctx.closePath(); ctx.fill();

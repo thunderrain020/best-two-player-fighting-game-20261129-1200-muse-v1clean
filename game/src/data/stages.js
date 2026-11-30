@@ -2,7 +2,7 @@
 export const STAGES = [
   {
     id: 'wharf', name: 'Lantern Wharf', sky: ['#14101C', '#C98A4E', '#E2A36B'],
-    mistRGB: '226,196,150', floor: '#6B4A32', floorDark: '#4E3524',
+    mistRGB: '200,170,130', floor: '#6B4A32', floorDark: '#4E3524',
     props: 'crane', glow: '#F2C14E', note: 'Golden dusk over the harbour pier.',
   },
   {

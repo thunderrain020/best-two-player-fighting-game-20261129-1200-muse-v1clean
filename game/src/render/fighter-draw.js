@@ -33,7 +33,8 @@ export function poseFor(f, t) {
 function joints(f, pose, t) {
   const def = f.def;
   const crouchDrop = pose.crouch ? 26 : 0;
-  const hipY = -195 + crouchDrop + (def.build === 'crouched' ? 25 : 0);
+  const hipOff = { broad: 12, stocky: 6, lean: -6, tall: -12, slim: 0, crouched: 25 }[def.build] || 0;
+  const hipY = -195 + crouchDrop + hipOff;
   const shY = hipY - 135;
   const headY = shY - 38 + (def.build === 'crouched' ? 15 : 0);
   const lean = rad(pose.lean);
@@ -87,7 +88,7 @@ export function drawFighterLayer(f, pose, t) {
   drawLeg(c, j.hipL, j.kneeB, j.footB, f.def, true);
   drawLeg(c, j.hipR, j.kneeF, j.footF, f.def, false);
   drawArm(c, j.shB, j.elbowB, j.handB, f.def, true);
-  drawTorso(c, j.hip, j.shC, f.def, pose.lean);
+  drawTorso(c, j.hip, j.shC, f.def);
   // Neck first: jaw (head centre +10px) to the shoulder line, so heads never float.
   drawHead(c, f, j.head[0], j.head[1], rad(pose.lean), 1.12, j.shY - j.headY);
   drawArm(c, j.shF, j.elbowF, j.handF, f.def, false);
@@ -117,6 +118,6 @@ export function drawFighter(ctx, f, pose, t, scale) {
 export function fighterTopY(f) {
   // Analytic top: head centre -66px (h=38 head), plus headgear overhang per fighter.
   const gearTop = { sora: 0, kaelen: 18, bram: 0, yanmei: 12, vespera: 24, taro: 24 }[f.def.id] || 0;
-  const crouch = f.def.build === 'crouched' ? 25 : 0;
-  return FLOOR_Y - (368 + 66 + gearTop - crouch);
+  const hipOff = { broad: 12, stocky: 6, lean: -6, tall: -12, slim: 0, crouched: 25 }[f.def.build] || 0;
+  return FLOOR_Y - (368 + 66 + gearTop - hipOff);
 }
