@@ -58,11 +58,6 @@ export function drawForeground(ctx, stage, t) {
     ctx.beginPath(); ctx.arc(35, 414, 20, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(1245, 414, 20, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.moveTo(180, 140); ctx.lineTo(1100, 140); ctx.strokeStyle = 'rgba(20,16,14,0.6)'; ctx.lineWidth = 2; ctx.stroke();
-    for (let i = 0; i < 12; i++) {
-      const x = 220 + i * 74;
-      ctx.fillStyle = i % 2 ? '#C93B32' : '#D9A441';
-      ctx.beginPath(); ctx.moveTo(x, 140); ctx.lineTo(x + 22, 140); ctx.lineTo(x + 11, 162); ctx.closePath(); ctx.fill();
-    }
   }
   if (stage.id === 'kiln') {
     ctx.fillStyle = '#7A4A3A';

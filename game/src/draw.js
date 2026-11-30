@@ -55,6 +55,7 @@ function drawDuel(G, t) {
   if (app.screen === SCREEN_TRAINING) {
     if (match.training.showHitboxes) drawHitboxes(G);
     drawTrainingPanel(ctx, trainingPanelLines(match.training, b));
+    drawTimeline(ctx, b.move ? b : a, 660);
   } else {
     drawFramePill(ctx, a.move ? a : b.move ? b : a);
     drawTimeline(ctx, a.move ? a : b.move ? b : a);

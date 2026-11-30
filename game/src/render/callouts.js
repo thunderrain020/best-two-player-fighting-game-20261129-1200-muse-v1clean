@@ -22,11 +22,6 @@ export function drawCallouts(ctx, match) {
       outlineText(ctx, c.text, 1094, 149, 26, '#FFD27A', 'center', 900);
     }
   }
-  if (match.combo && match.combo.t > 0 && match.combo.hits > 1) {
-    const label = `${match.combo.hits}-HIT! · ${match.combo.dmg} DMG`;
-    pill(ctx, 944, 118, 300, 44, 'rgba(26,22,20,0.85)', '#F2C14E');
-    outlineText(ctx, label, 1094, 149, 26, '#FFD27A', 'center', 900);
-  }
 }
 export function drawFramePill(ctx, f) {
   const label = f.lastMoveName
@@ -37,15 +32,15 @@ export function drawFramePill(ctx, f) {
   pill(ctx, x, 658, w, 42, 'rgba(26,22,20,0.92)', '#D9A441');
   text(ctx, label, 640, 686, 17, '#FFE9A8', 'center', 800);
 }
-export function drawTimeline(ctx, f) {
+export function drawTimeline(ctx, f, y = 640) {
   if (!f.move) return;
-  const m = f.move, total = m.s + m.a + m.r + 80, x0 = 260, w = 760, y = 644;
+  const m = f.move, total = m.s + m.a + m.r + 80, x0 = 260, w = 760;
   const segs = [[m.s, '#59D8E8'], [m.a, '#FF5A2A'], [m.r, '#D9A441'], [40, '#B46BD6'], [40, '#6B7280']];
   let x = x0;
-  for (const [n, c] of segs) { ctx.fillStyle = c; ctx.fillRect(x, y, (w * n) / total, 10); x += (w * n) / total; }
+  for (const [n, c] of segs) { ctx.fillStyle = c; ctx.fillRect(x, y, (w * n) / total, 14); x += (w * n) / total; }
   ctx.fillStyle = '#FFF';
-  ctx.fillRect(x0 + (w * Math.min(f.moveT, m.s + m.a + m.r)) / total - 1, y - 2, 2, 14);
-  text(ctx, 'STARTUP · ACTIVE · RECOVERY · STUN · DOWN', x0, 640, 10, '#E8DCC8', 'left', 700);
+  ctx.fillRect(x0 + (w * Math.min(f.moveT, m.s + m.a + m.r)) / total - 1, y - 2, 2, 18);
+  text(ctx, 'STARTUP · ACTIVE · RECOVERY · STUN · DOWN', x0, y - 4, 12, '#E8DCC8', 'left', 700);
 }
 export function drawKoLine(ctx, label) {
   outlineText(ctx, label, 640, 168, 46, '#FF5A2A', 'center', 900);

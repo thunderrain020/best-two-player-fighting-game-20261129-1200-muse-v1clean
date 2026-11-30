@@ -49,8 +49,7 @@ export function stageShot(name) {
     yanmei.lastMoveName = 'CENSER SWING';
     m.fighters = [bram, yanmei];
     m.timer.t = 62;
-    m.callout = { text: 'JUST GUARD! +4f', side: 'center', t: 50 };
-    m.read = 'READ +1 · WHIFF PUNISHED — CENSER SWING MISSED, BRAM PUNISHED 3f INTO 18f RECOVERY';
+    m.read = 'READ +1 · JUST GUARD +4f — BRAM PUNISHED 3f INTO 18f RECOVERY';
     m.training.showHitboxes = true;
     m.training.frameText = 'S12 / A3 / R18';
     m.training.read = 'WHIFF PUNISHED · 3f INTO 18f RECOVERY';
