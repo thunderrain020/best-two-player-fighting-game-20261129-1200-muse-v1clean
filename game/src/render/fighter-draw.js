@@ -1,6 +1,4 @@
-// Articulated fighter renderer: multi-segment skeleton, dynamic lean, bent knees,
-// asymmetric arms, trailing cloth — never a capsule/stick doll. Draws to an
-// offscreen layer so hit-flash can tint the silhouette white/gold.
+// Articulated fighter renderer: skeleton, lean, bent knees, cloth.
 import { FLOOR_Y, INK } from '../core/constants.js';
 import { makeLayer } from './canvas.js';
 import { drawHead } from './head.js';
@@ -21,8 +19,8 @@ export function poseFor(f, t) {
   p.lean = baseLean + wob;
   if (f.pose === 'attack' && f.move) {
     const ph = f.moveT < f.move.s ? 0 : f.moveT < f.move.s + f.move.a ? 1 : 0.5;
-    p.attack = ph; p.lean = ph === 1 ? 20 : 14;
-  } else if (f.pose === 'hit') { p.hit = true; p.lean = -15; }
+    p.attack = ph; p.lean = ph === 1 ? 26 : 14;
+  } else if (f.pose === 'hit') { p.hit = true; p.lean = -22; }
   else if (f.pose === 'guard') { p.guard = true; p.lean = 2; }
   else if (f.pose === 'down') { p.down = true; }
   else if (f.pose === 'win') { p.win = true; p.lean = -4; }
@@ -33,7 +31,7 @@ export function poseFor(f, t) {
 }
 function joints(f, pose, t) {
   const def = f.def;
-  const crouchDrop = pose.crouch || def.build === 'crouched' ? 26 : 0;
+  const crouchDrop = (pose.crouch || def.build === 'crouched' ? 26 : 0) + (pose.attack === 1 ? 17 : 0);
   const hipOff = { broad: 12, stocky: 6, lean: -6, tall: -12, slim: 0, crouched: 25 }[def.build] || 0;
   const hipY = -195 + crouchDrop + hipOff;
   const shY = hipY - 135;
@@ -56,6 +54,7 @@ function joints(f, pose, t) {
   if (pose.attack === 1) {
     j.elbowF = [78, shY + 6]; j.handF = [128, shY + 26];
     j.elbowB = [-52, shY + 34]; j.handB = [-72, shY + 72];
+    j.kneeF[0] = 95; j.footF[0] = 125; j.kneeB[0] = -55; j.footB[0] = -110;
   } else if (pose.attack === 0.5) {
     j.elbowF = [62, shY + 30]; j.handF = [92, shY + 62];
     j.elbowB = [-48, shY + 40]; j.handB = [-58, shY + 84];
@@ -66,6 +65,7 @@ function joints(f, pose, t) {
   } else if (pose.hit) {
     j.elbowF = [-6, shY + 20]; j.handF = [-34, shY + 48];
     j.elbowB = [-52, shY + 10]; j.handB = [-78, shY + 44];
+    j.kneeB[0] = -60; j.footB[0] = -105;
   } else if (pose.win) {
     j.elbowF = [52, shY + 66]; j.handF = [56, hipY + 34];
     j.elbowB = [-40, shY + 30]; j.handB = [-34, hipY + 34];

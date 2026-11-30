@@ -35,7 +35,7 @@ export function stageShot(name) {
     m.combo = { who: 0, hits: 5, dmg: 184, t: 70 };
     m.read = 'READ +1 · COUNTER! SORA CAUGHT KAELEN IN STARTUP';
     m.smear = { x: 640, y: 400, t: 12, dir: 1 };
-    burst(m.particles, 640, 400, 2024, 28);
+    burst(m.particles, 640, 400, 2024, 40);
     return { match: m, screen: 'duel' };
   }
   if (name === 'guard') {

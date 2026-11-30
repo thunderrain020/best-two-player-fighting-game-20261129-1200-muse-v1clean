@@ -4,7 +4,7 @@ import { SCREEN_TITLE, SCREEN_SELECT, SCREEN_DUEL, SCREEN_TRAINING, SCREEN_CODEX
 import { clear } from './render/canvas.js';
 import { drawStage } from './render/stage.js';
 import { drawFighter, poseFor } from './render/fighter-draw.js';
-import { drawStarburst, drawParticles } from './render/fx.js';
+import { drawStarburst, drawParticles, drawHitSpark } from './render/fx.js';
 import { drawHud, drawRoundBanner } from './render/hud.js';
 import { drawCallouts, drawFramePill, drawTimeline } from './render/callouts.js';
 import { drawSelect } from './render/select.js';
@@ -39,13 +39,6 @@ function drawDuel(G, t) {
   const { ctx, app, match, embers, rng } = G;
   const [a, b] = match.fighters;
   drawStage(ctx, match.stage, t, false);
-  // Combat-band scrim: dark gradient behind the fighters so they pop off
-  // the stage. Duel + training frames only (drawDuel is never used for KO /
-  // select / title / codex). Stage sky, mist, glow and outlines untouched.
-  const sc = ctx.createLinearGradient(300, 0, 980, 0);
-  sc.addColorStop(0, 'rgba(16,12,20,0)'); sc.addColorStop(120 / 680, 'rgba(16,12,20,0.50)');
-  sc.addColorStop(560 / 680, 'rgba(16,12,20,0.50)'); sc.addColorStop(1, 'rgba(16,12,20,0)');
-  ctx.fillStyle = sc; ctx.fillRect(300, 160, 680, 485);
   emberDrift(embers, rng, 1280, 200, 620, 14);
   drawParticles(ctx, embers);
   // Starburst BEFORE the fighters: behind the attacker's weapon, so it never
@@ -54,6 +47,7 @@ function drawDuel(G, t) {
   drawFighter(ctx, a, poseFor(a, t), t, 1);
   drawFighter(ctx, b, poseFor(b, t), t, 1);
   drawParticles(ctx, match.particles);
+  if (match.smear && match.smear.t > 0) drawHitSpark(ctx, match.smear.x, match.smear.y, 0);
   drawHud(ctx, match.rounds, match.stage, match.timer, a, b);
   drawCallouts(ctx, match);
   if (match.rounds.phase === 'roundEnd') {

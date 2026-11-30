@@ -65,7 +65,7 @@ export function drawHitSpark(ctx, x, y, t) {
   for (let i = 0; i < 8; i++) {
     const ang = (i / 8) * Math.PI * 2;
     ctx.beginPath(); ctx.moveTo(x + Math.cos(ang) * 8, y + Math.sin(ang) * 8);
-    ctx.lineTo(x + Math.cos(ang) * (18 + t), y + Math.sin(ang) * (18 + t)); ctx.stroke();
+    ctx.lineTo(x + Math.cos(ang) * (64 + t), y + Math.sin(ang) * (64 + t)); ctx.stroke();
   }
   ctx.restore();
 }
